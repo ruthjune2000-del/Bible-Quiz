@@ -16,7 +16,7 @@ button:hover:enabled{filter:brightness(1.15)}button:disabled{opacity:.35;cursor:
 #menu h1{font-size:clamp(2.6rem,13vw,4.4rem);line-height:.95}#menu h1 span{display:block;color:var(--gold);font-weight:300}
 .sun{width:120px;height:1px;background:linear-gradient(90deg,var(--gold),transparent);margin:18px 0 26px}
 .item{width:100%;max-width:380px;text-align:left;background:none;color:var(--ink);border:0;border-left:2px solid var(--line);font-size:1.45rem;margin:4px 0}
-.item small{display:block;font-size:.85rem;letter-spacing:.08em;color:#a9a294}
+.item small{display:block;line-height:1.3;font-size:.85rem;letter-spacing:.08em;color:#a9a294}
 .item:hover,.item:focus-visible{border-left-color:var(--gold);background:linear-gradient(90deg,#e0b56a2b,transparent);padding-left:32px;color:var(--gold)}
 summary{cursor:pointer;color:var(--gold);letter-spacing:.14em;text-transform:uppercase;margin-top:22px}details p{max-width:380px}
 nav{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);margin-bottom:12px}
@@ -57,7 +57,24 @@ table{width:100%;border-collapse:collapse}td{padding:8px 4px;border-bottom:1px s
 #pin{display:block;font-size:3.6rem;font-weight:300;letter-spacing:.18em;color:var(--gold);line-height:1.1}
 #chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}#chips button{margin:0;padding:8px 16px;background:none;border-color:var(--line);color:var(--ink);text-transform:none;letter-spacing:.04em}
 #cup .link,#cup .back,#tcopy{background:none;border:0;color:var(--gold);font-size:.9rem;padding:10px 14px}#tstart{display:block;margin:10px auto;min-width:220px}
-</style></head><body><div id="by">Nathaniel Odupitan</div><div id="flash" aria-hidden="true"></div>
+#bg svg{width:auto;border-radius:0;box-shadow:none}#bg #wheat{width:100%}#bg{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.cloud{position:absolute;left:-50%;width:200%;height:45%;filter:blur(18px);background:radial-gradient(35% 45% at 25% 50%,#3a3f4f99,transparent),radial-gradient(30% 40% at 55% 40%,#2a2e3ccc,transparent),radial-gradient(28% 50% at 80% 60%,#5a463099,transparent);animation:drift 38s ease-in-out infinite alternate}
+.cloud+.cloud{top:30%;opacity:.6;animation-duration:26s;animation-direction:alternate-reverse}@keyframes drift{to{transform:translateX(18%)}}
+.art{position:absolute;inset:0;transition:opacity .8s}body:has(#menu[hidden]) .art{opacity:.25}
+#cross{position:absolute;right:6%;top:6%;height:min(24vh,200px);transform:rotate(5deg);filter:drop-shadow(0 0 16px #e0b56a66);animation:halo 5s ease-in-out infinite}@keyframes halo{50%{filter:drop-shadow(0 0 30px #e0b56acc)}}
+#wheat{position:absolute;bottom:-6px;left:0;width:100%;height:16vh}#wheat g{transform-box:fill-box;transform-origin:50% 100%;animation:sway 5s ease-in-out infinite alternate}@keyframes sway{from{transform:skewX(-5deg)}to{transform:skewX(7deg)}}
+.mote{position:absolute;bottom:-10px;border-radius:50%;background:#ffe3a8;box-shadow:0 0 8px #e0b56a;animation:rise linear infinite}@keyframes rise{10%,80%{opacity:.8}to{transform:translate(14vw,-105vh);opacity:0}}
+#menu{position:relative;padding-top:34px;padding-bottom:12vh}#menu .item{padding-right:44px}#menu h1{animation:title 1.4s both;text-shadow:0 4px 24px #000}@keyframes title{from{opacity:0;letter-spacing:.5em;filter:blur(8px)}}
+.sun{animation:grow 1.2s .5s both;transform-origin:left}@keyframes grow{from{transform:scaleX(0)}}
+#menu .item{position:relative;isolation:isolate;border:0;padding-left:18px;background:none;animation:in .5s both;text-shadow:0 2px 8px #000}
+#menu .item:nth-of-type(2){animation-delay:.12s}#menu .item:nth-of-type(3){animation-delay:.24s}#menu .item:nth-of-type(4){animation-delay:.36s}#menu .item:nth-of-type(5){animation-delay:.48s}
+.item::before{content:"";position:absolute;inset:4px -6px 4px 0;z-index:-1;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 60' preserveAspectRatio='none'%3E%3Cpath fill='%23e0b56a' d='M6 9L40 5 120 8 210 4 292 9 348 7 322 14 398 17 330 22 376 27 312 31 388 37 300 40 352 46 270 48 318 54 220 52 130 56 48 52 4 55 10 43 2 33 9 22z'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat;transform:scaleX(0);transform-origin:left;transition:transform .28s cubic-bezier(.2,.8,.2,1)}
+#menu .item.lit{color:#0b0d12;text-shadow:none;padding-left:28px;background:none}.item.lit small{color:#2a2416}.item.lit::before{transform:scaleX(1)}
+#spin,#next,#tstart{position:relative;overflow:hidden}#spin::after,#next::after,#tstart::after{content:"";position:absolute;top:0;bottom:0;width:40px;left:-60px;background:#fff8;transform:skewX(-20deg);animation:shine 3.2s ease-in-out infinite}@keyframes shine{60%,100%{left:120%}}
+#q,#opts .opt{animation:in .4s both}#opts .opt:nth-child(2){animation-delay:.07s}#opts .opt:nth-child(3){animation-delay:.14s}#opts .opt:nth-child(4){animation-delay:.21s}
+#opts .opt.ok{animation:pop .6s 2}#opts .opt.no{animation:shake .45s}
+</style></head><body><div id="bg" aria-hidden="true"><i class="cloud"></i><i class="cloud"></i><div class="art"><svg id="cross" viewBox="0 0 100 220"><path fill="#14100b" stroke="#e0b56a" stroke-width="1.5" d="M42 4h16l-1 48 37-2v16l-37 1 3 150H40l3-150-37 1V50l37 2z"/></svg><svg id="wheat" viewBox="0 0 400 120" preserveAspectRatio="none"></svg></div></div>
+<div id="by">Nathaniel Odupitan</div><div id="flash" aria-hidden="true"></div>
 <div id="menu"><h1>Bible<span>Wheel Quiz</span></h1><div class="sun"></div>
 <button class="item" id="solo">Solo<small>50 questions · 30 seconds each</small></button>
 <button class="item" id="duel">1v1 Blitz<small>Head to head · steals · 20 to 5 seconds</small></button>
@@ -216,6 +233,7 @@ return (n>1?`<path d="M200 200L${pt(i*s,178)}A178 178 0 ${s>180?1:0} 1 ${pt((i+1
 g.getBoundingClientRect();g.style.transition=`transform ${mode?1.1:3.5}s cubic-bezier(.15,.7,.1,1)`}
 function home(){cur=null;busy=false;items=cats.filter(c=>c.qs.length);$('quiz').hidden=true;$('wheel').hidden=false;
 $('again').hidden=true;over=mode?(!items.length||done>=LEN&&done%2===0&&pts[0]!==pts[1]):!items.length;status();
+if(online&&!over&&turn===online.me){const o=online,auto=()=>{if(online!==o||busy||cur||$('wheel').hidden)return;$('spin').click();if(!busy)pick=setTimeout(auto,500)};pick=setTimeout(auto,5000)}
 if(over){$('wheel').hidden=true;const w=pts[0]>pts[1]?0:1;$('status').textContent=!mode?`All done! Final score: ${score} of 50.`:pts[0]===pts[1]?'It’s a draw!':`🏆 ${nm(w)} wins by ${Math.abs(pts[0]-pts[1])} points!`;if(mode&&best)$('status').textContent+=` Quickest correct answer: ${nm(best.who)}, ${best.t-best.left||'under 1'}s.`;record();$('again').hidden=false;party();return}
 $('dbl').hidden=!mode||dbl[turn];$('dbl').textContent='⚡ Double down';$('head').textContent=mode?`${nm(turn)}, your spin!`:'Which category will it be?';$('spin').textContent=mode?'SPIN!':'Spin for a category';$('spin').disabled=false;draw()}
 // 1v1 offers the three remaining questions closest to the current difficulty
@@ -236,12 +254,12 @@ e.onclick=()=>{choice=o;e.classList.add('sel');resolve()};$('opts').append(e)});
 $('fifty').onclick=()=>{used[turn]=true;$('fifty').hidden=true;shuffle(opts().filter(x=>x.textContent!==right)).slice(0,2).forEach(x=>{x.classList.add('gone');x.disabled=true});status()};
 resolve=()=>{clearInterval(timer);$('time').classList.remove('low');const ok=choice===right,who=stealing?1-turn:turn;
 if(mode&&!stealing&&!ok){stealing=true;streak[turn]=0;if(bet)pts[turn]=Math.max(0,pts[turn]-100);opts().forEach(x=>{if(x.classList.contains('sel')){x.classList.replace('sel','no');x.disabled=true}else x.disabled=x.classList.contains('gone')});
-choice=null;buzz([200,80,200]);flash('#ff4d5e');$('opts').style.pointerEvents='none';setTimeout(()=>$('opts').style.pointerEvents='',700);$('fifty').hidden=true;$('msg').textContent=`✗ Incorrect! ${nm(1-turn)}, STEAL it in 5 seconds!`;status();$('p'+turn).classList.remove('on');$('p'+(1-turn)).classList.add('on');beep(300,.3);return start(5)}
+choice=null;buzz([200,80,200]);flash('#ff4d5e');$('opts').style.pointerEvents='none';setTimeout(()=>$('opts').style.pointerEvents='',700);$('fifty').hidden=true;$('msg').textContent=`✗ Incorrect! ${nm(1-turn)}, STEAL it in ${online?8:5} seconds!`;if(online&&online.me===1-turn){$('msg').textContent='⚡ YOUR STEAL! Tap an answer now';buzz([100,60,100])};status();$('p'+turn).classList.remove('on');$('p'+(1-turn)).classList.add('on');beep(300,.3);return start(online?8:5)}
 let msg='';if(mode){if(ok){let g;if(stealing)g=50*mult();else{streak[who]++;g=(100+10*left)*mult()+50*(streak[who]-1)}if(bet&&!stealing)g*=2;pts[who]+=g;if(!stealing&&(!best||left>best.left))best={left,who,t:TIMES[level()]};msg=`${stealing?'🥷 Stolen! ':'✓ Correct! '}${nm(who)} +${g}`}else msg=(choice?'✗ Incorrect.':'⏱ Time’s up.')+' No points this time'}else msg=ok?'✓ Correct!':choice?'✗ Incorrect':'⏱ Time’s up';
 buzz(ok?[40,60,90]:[200,80,200]);flash(ok?'#3ddc97':'#ff4d5e');
 if(ok&&!mode)score++;beep(ok?880:180,.25);done++;cur.qs=cur.qs.filter(x=>x!==it);if(mode)turn=1-turn;
 opts().forEach(x=>{x.disabled=true;x.classList.remove('gone');if(x.textContent===right){x.classList.add('ok');x.textContent='✓ '+right}else if(x.classList.contains('sel'))x.classList.add('no')});
-$('fifty').hidden=true;status();$('msg').textContent=msg;$('link').textContent='Points to Jesus: '+link;$('link').hidden=$('next').hidden=false};
+$('fifty').hidden=true;status();$('msg').textContent=msg;$('link').textContent='Points to Jesus: '+link;$('link').hidden=$('next').hidden=false;$('next').style.display=online?'none':'';if(online){const o=online;pick=setTimeout(()=>{if(online===o)home()},3500)}};
 start(mode?TIMES[level()]:30)}
 $('spin').onclick=spin;$('next').onclick=home;
 $('mute').onclick=()=>{muted=!muted;$('mute').textContent=muted?'🔇':'🔊'};
@@ -262,24 +280,31 @@ let online=null,rng=1,db,subs=[],events={},applied=0,replaying=false,pumper;
 function seeded(){rng=(rng*48271)%2147483647;return rng/2147483647}
 const control=()=>!$('next').hidden&&!$('quiz').hidden?turn:stealing&&!$('quiz').hidden?1-turn:turn;
 const say=t=>$('note').textContent=t;
-function leave(){subs.forEach(u=>u());subs=[];clearInterval(pumper);online=null;events={};applied=0;$('who').textContent='';$('reset').hidden=false}
+function leave(){if(online&&!over&&!online.match&&!online.left){db.doc(`rooms/${online.code}/left`).set($('n'+online.me).value).catch(()=>{})}clearTimeout(pick);$('spin').style.visibility=$('dbl').style.visibility=$('next').style.display='';subs.forEach(u=>u());subs=[];clearInterval(pumper);online=null;events={};applied=0;$('who').textContent='';$('reset').hidden=false}
 function send(e){const n=applied++;events[n]=e;const path=`rooms/${online.code}/ev/${n}`,put=()=>db.doc(path).set({...e,n}).catch(()=>{$('who').textContent='Weak signal: resending…';setTimeout(put,1000)});put()}
 document.addEventListener('click',ev=>{if(!online||replaying)return;const t=ev.target.closest('#spin,#dbl,#fifty,#next,.opt');if(!t)return;
 if(control()!==online.me||events[applied]){ev.stopImmediatePropagation();return}
 send(t.classList.contains('opt')?{type:'opt',i:opts().indexOf(t),left}:{type:t.id})},true);
-function pump(){if(!online)return;$('who').textContent=over?'':control()===online.me?'Your move':`Waiting for ${nm(control())}…`;if(over)$('again').hidden=true;
+function pump(){if(!online)return;if(online.left&&!over){clearInterval(timer);clearTimeout(pick);$('who').textContent=online.left+' left the game. Tap Menu to start again.';return}const mine=control()===online.me;$('who').textContent=over?'':mine?(stealing&&$('next').hidden&&!$('quiz').hidden?'⚡ Your steal!':!$('wheel').hidden?'Your turn. The wheel spins shortly.':'Your turn'):`${nm(control())}’s turn. Just watch.`;$('spin').style.visibility=$('dbl').style.visibility=mine?'':'hidden';if(over)$('again').hidden=true;
 const e=events[applied];if(!e)return;const onWheel=!$('wheel').hidden&&!busy,asking=!$('quiz').hidden&&$('next').hidden;
 let el;if(e.type==='spin'||e.type==='dbl'){if(!onWheel)return;el=$(e.type)}else if(e.type==='next'){if($('next').hidden||$('quiz').hidden)return;el=$('next')}else{if(!asking)return;el=e.type==='opt'?opts()[e.i]:$(e.type)}
 applied++;replaying=true;if(e.type==='timeout')resolve();else{if(e.type==='opt')left=e.left;if(el){el.disabled=false;el.click()}}replaying=false}
 // Paste your Firebase Realtime Database URL between the quotes
 const FIREBASE='https://project-blitz-92dc5-default-rtdb.firebaseio.com';
-function firebase(){const req=async(path,opt)=>{const x=await fetch(FIREBASE.replace(/\/+$/,'')+'/'+path+'.json',{...opt,cache:'no-store',signal:AbortSignal.timeout?AbortSignal.timeout(6000):undefined});if(!x.ok)throw Error(x.status);return x.json()};
+function firebase(){const url=path=>FIREBASE.replace(/\/+$/,'')+'/'+path+'.json';
+const req=async(path,opt)=>{const x=await fetch(url(path),{...opt,cache:'no-store',signal:AbortSignal.timeout?AbortSignal.timeout(6000):undefined});if(!x.ok)throw Error(x.status);return x.json()};
 const snap=v=>({exists:v!=null,data:()=>v});
-const poll=(fn,err)=>{let stop=false;(async function loop(){try{await fn()}catch(e){if(err&&!stop)err()}if(!stop)setTimeout(loop,700)})();return()=>{stop=true}};
-return{doc:path=>({set:v=>req(path,{method:'PUT',body:JSON.stringify(v)}),get:async()=>snap(await req(path)),onSnapshot:f=>poll(async()=>f(snap(await req(path))))}),
-collection:path=>({onSnapshot:(f,err)=>poll(async()=>f({docs:Object.values(await req(path)||{}).filter(Boolean).map(snap)}),err)})}}
+function live(path,cb,fail){let es,tree=null,seen,dead=false;
+const put=(at,v)=>{const k=at.split('/').filter(Boolean);if(!k.length){tree=v;return}if(!tree||typeof tree!=='object')tree={};let o=tree;for(const x of k.slice(0,-1))o=o[x]=o[x]||{};if(v===null)delete o[k.at(-1)];else o[k.at(-1)]=v};
+const open=()=>{if(dead)return;if(es)es.close();seen=Date.now();es=new EventSource(url(path));
+const on=patch=>m=>{if(dead)return;seen=Date.now();const d=JSON.parse(m.data);if(patch)for(const k in d.data)put(d.path+'/'+k,d.data[k]);else put(d.path,d.data);cb(JSON.parse(JSON.stringify(tree)))};
+es.addEventListener('put',on(false));es.addEventListener('patch',on(true));es.addEventListener('keep-alive',()=>seen=Date.now());es.addEventListener('cancel',()=>fail&&fail());es.onerror=()=>{if(es.readyState===2)setTimeout(open,1500)}};
+const dog=setInterval(()=>{if(Date.now()-seen>45000)open()},5000),wake=()=>{if(!document.hidden)open()};document.addEventListener('visibilitychange',wake);open();
+return()=>{dead=true;es.close();clearInterval(dog);document.removeEventListener('visibilitychange',wake)}}
+return{doc:path=>({set:v=>req(path,{method:'PUT',body:JSON.stringify(v)}),get:async()=>snap(await req(path)),onSnapshot:f=>live(path,v=>f(snap(v)))}),
+collection:path=>({onSnapshot:(f,fail)=>live(path,v=>f({docs:Object.values(v||{}).filter(Boolean).map(snap)}),fail)})}}
 async function connect(){if(!FIREBASE.startsWith('https://')){say('2-device play is not set up yet.');return null}return db=db||firebase()}
-function play(code,me,room){clearInterval(pumper);online={code,me};rng=room.seed;mode=1;events={};applied=0;$('n0').value=room.host;$('n1').value=room.guest===room.host?room.guest+' 2':room.guest;reset();show('game');$('reset').hidden=true;
+function play(code,me,room){clearInterval(pumper);online={code,me};rng=room.seed;mode=1;events={};applied=0;$('n0').value=room.host;$('n1').value=room.guest===room.host?room.guest+' 2':room.guest;reset();show('game');$('reset').hidden=true;subs.push(db.doc(`rooms/${code}/left`).onSnapshot(d=>{if(d.data()&&online&&!online.match)online.left=d.data()}));
 subs.push(db.collection(`rooms/${code}/ev`).onSnapshot(q=>q.docs.forEach(d=>{const e=d.data();events[e.n]=e}),()=>$('who').textContent='Connection lost. Go to Menu and start again.'));pumper=setInterval(pump,150)}
 $('host').onclick=async()=>{leave();say('Creating…');if(!await connect())return;const code=Math.random().toString(36).slice(2,7).toUpperCase().padEnd(5,'X'),room={seed:1+Math.floor(Math.random()*2e9),host:$('me').value.trim()||'Host',guest:''};
 try{await db.doc('rooms/'+code).set(room)}catch(e){return say('Could not create a game. Check the database address and rules.')}
@@ -295,7 +320,7 @@ addEventListener('hashchange',fromLink);
 
 // Knockout: the bracket is worked out on every device from the player list, the starting order and the results
 let T=null,tsub,tdata,going;
-const pid=()=>{let v=load('bwq-pid',null);if(!v){v='p'+Math.random().toString(36).slice(2,10);save('bwq-pid',v)}return v};
+let myId;const pid=()=>{if(myId)return myId;try{myId=sessionStorage.getItem('bwq-pid')}catch(e){}if(!myId){myId='p'+Math.random().toString(36).slice(2,10);try{sessionStorage.setItem('bwq-pid',myId)}catch(e){}}return myId};
 const tsay=t=>$('tnote').textContent=t,tpath=()=>'rooms/T'+T;
 function bracket(d){const o=d.go.order,size=2**Math.ceil(Math.log2(o.length)),byes=size-o.length;let k=0,round=[];
 for(let m=0;m<size/2;m++)round.push(m<byes?[o[k++],'bye']:[o[k++],o[k++]]);const all=[];
@@ -307,7 +332,7 @@ const playing=!!names[pid()];$('hostbar').hidden=!host;$('hplay').textContent=pl
 $('hplay').onclick=()=>db.doc(tpath()+'/p/'+pid()).set(playing?null:$('tname').value.trim()||'Host');$('hlock').onclick=()=>db.doc(tpath()+'/lock').set(!d.lock);
 tsay(host?(ids.length<2?'Waiting for players. You need at least 2.':'Tap Start when everyone is in.'):'You’re in! Waiting for the host to start.')}
 function draw2(){const d=tdata;if(!d)return;const me=pid(),names=d.p||{},host=d.host===me,tree=$('tree');tree.textContent='';$('cupjoin').hidden=true;$('tcopy').hidden=!!d.go;$('tstart').hidden=!!d.go||!host;
-$('lobby').hidden=!!d.go;if(!d.go){lobby(d,names,host);return}
+if(!d.go&&!host&&!names[me]){tsub();tsub=null;T=null;tdata=null;$('lobby').hidden=true;$('cupjoin').hidden=false;$('tcopy').hidden=true;tsay('The host removed you from the game.');return}$('lobby').hidden=!!d.go;if(!d.go){lobby(d,names,host);return}
 const all=bracket(d),champ=all[all.length-1][0].w;tsay(champ?`🏆 ${names[champ]} is the champion!`:'Stay on this screen. Your match opens by itself.');
 all.forEach((games,n)=>{const h=document.createElement('h2');h.textContent=n===all.length-1?'Final':'Round '+(n+1);tree.append(h);games.forEach(g=>{const box=document.createElement('div');box.className='match';
 [g.a,g.b].forEach(id=>{const e=document.createElement('button');e.textContent=id==='bye'?'(bye)':names[id]||'To be decided';e.className=(g.w&&g.w===id?'win ':'')+(id===me?'me':'');
@@ -315,7 +340,7 @@ if(host&&!g.w&&g.a&&g.b&&id){let armed;e.onclick=()=>{if(!armed){armed=1;e.textC
 const mine=all.flat().find(g=>!g.w&&g.a&&g.b&&(g.a===me||g.b===me));
 if(mine&&!$('cup').hidden&&going!==mine.key){going=mine.key;const vs=names[mine.a===me?mine.b:mine.a];tsay(`Your match against ${vs} starts in 5 seconds…`);
 setTimeout(()=>{if($('cup').hidden){going=null;return}leave();play(`T${T}-${mine.key}`,mine.a===me?0:1,{seed:d.go.seed+mine.n*100+mine.m+1,host:names[mine.a],guest:names[mine.b]});online.match=mine},5000)}}
-function watch(code){T=code;going=null;if(tsub)tsub();tsub=db.doc(tpath()).onSnapshot(x=>{const d=x.data();if(!d)return;const next=JSON.stringify(d);if(next===JSON.stringify(tdata))return;tdata=d;if(!$('cup').hidden)draw2()});show('cup')}
+function watch(code){T=code;going=null;if(tsub)tsub();tsub=db.doc(tpath()).onSnapshot(x=>{const d=x.data();if(!d)return;const next=JSON.stringify(d);if(next===JSON.stringify(tdata))return;tdata=d;if(online&&online.match&&!over&&(d.res||{})[online.match.key])show('cup');if(!$('cup').hidden)draw2()});show('cup')}
 async function enter(code,make){const name=$('tname').value.trim();if(!make&&!name)return tsay('Enter your name first.');if(!await connect())return tsay('2-device play is not set up.');
 try{tdata=null;if(make)await db.doc('rooms/T'+code).set({host:pid(),lock:false});else{const x=await db.doc('rooms/T'+code).get();if(!x.exists)return tsay('No tournament with that code.');const d=x.data();if(d.host!==pid()&&!(d.p||{})[pid()]){if(d.go)return tsay('That tournament has already started.');if(d.lock)return tsay('The host has locked this game.');await db.doc(`rooms/T${code}/p/${pid()}`).set(name)}}watch(code)}catch(e){tsay('Could not connect. Please try again.')}}
 $('cupbtn').onclick=()=>{show('cup');$('cupjoin').hidden=!!T;if(T){going=null;draw2()}};
@@ -328,4 +353,9 @@ setInterval(()=>{if(!online||!online.match||!over||online.sent)return;const o=on
 function cupLink(){const m=location.hash.match(/^#t-(\d{6})$/);if(m){show('cup');$('tcode').value=m[1].toUpperCase();tsay('Enter your name, then tap Join.')}}
 addEventListener('hashchange',cupLink);
 reset();fromLink();cupLink();
+</script><script>
+// scenery: wheat stalks, drifting motes and the brushstroke that follows the chosen menu item
+(()=>{const R=Math.random;let g='';for(let c=0;c<20;c++){let h='';for(let k=0;k<7;k++){const x=c*21+R()*22,y=25+R()*65,l=R()*14-7;h+=`<path d="M${x} 124Q${x} ${y+40} ${x+l} ${y}" stroke="#8a6c3a" stroke-width="1" fill="none"/><ellipse cx="${x+l}" cy="${y}" rx="1.8" ry="7" fill="${R()<.3?'#e0b56a':'#a5844a'}" transform="rotate(${l*3} ${x+l} ${y})"/>`}g+=`<g style="animation-delay:${-c*.35}s">${h}</g>`}document.getElementById('wheat').innerHTML=g;
+for(let i=0;i<26;i++){const m=document.createElement('i'),z=2+R()*3;m.className='mote';m.style.cssText=`left:${R()*100}%;width:${z}px;height:${z}px;opacity:0;animation-duration:${9+R()*12}s;animation-delay:${-R()*20}s`;document.getElementById('bg').append(m)}
+const items=[...document.querySelectorAll('#menu .item')],lit=b=>items.forEach(x=>x.classList.toggle('lit',x===b));lit(items[0]);items.forEach(b=>['pointerenter','pointerdown','focus'].forEach(e=>b.addEventListener(e,()=>lit(b))))})();
 </script></body></html>
