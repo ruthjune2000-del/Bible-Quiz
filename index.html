@@ -52,16 +52,21 @@ main{padding-top:22px}button,.p{border-radius:10px}button:active:enabled{transfo
 .panel{max-width:420px;margin:40px auto;padding:16px}.panel input{display:block;width:100%;margin:10px 0;padding:14px;font:600 1.2rem Rajdhani,sans-serif;color:var(--ink);background:var(--glass);border:1px solid var(--line);border-radius:10px}
 table{width:100%;border-collapse:collapse}td{padding:8px 4px;border-bottom:1px solid var(--line);text-align:right}td:first-child{text-align:left}tr:first-child{color:var(--gold);text-transform:uppercase;font-size:.8rem}
 #who{color:var(--gold);font-weight:700;text-transform:uppercase;letter-spacing:.1em;margin:4px}
+.match{border:1px solid var(--line);border-radius:10px;margin:8px 0;overflow:hidden}.match button{display:block;width:100%;margin:0;background:none;color:var(--ink);border:0;border-radius:0}.match button.win{background:#e0b56a33;color:var(--gold)}.match button.me{text-decoration:underline}
+#cup{max-width:720px}#pinbox{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:18px;background:#f4efe6;color:#0b0d12;border-radius:14px;padding:14px}#pinbox b{word-break:break-all}#pinbox strong{display:block;font-size:3.4rem;letter-spacing:.12em;line-height:1.1}#qr img,#qr canvas{width:130px;height:130px}
+#chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}#chips button{margin:0;background:var(--glass);color:var(--ink);text-transform:none;font-size:1.15rem;animation:pop .5s}#count{color:var(--gold);letter-spacing:.14em;text-transform:uppercase}
 </style></head><body><div id="by">Nathaniel Odupitan</div><div id="flash" aria-hidden="true"></div>
 <div id="menu"><h1>Bible<span>Wheel Quiz</span></h1><div class="sun"></div>
 <button class="item" id="solo">Solo<small>50 questions · 30 seconds each</small></button>
 <button class="item" id="duel">1v1 Blitz<small>Head to head · steals · 20 to 5 seconds</small></button>
 <button class="item" id="ranks">Leaderboard<small>All-time best on this device</small></button>
 <button class="item" id="two">Blitz on 2 devices<small>Send a link and play head to head</small></button>
+<button class="item" id="cupbtn">Tournament<small>Knockout bracket · each player on their own device</small></button>
 <details><summary>How to play</summary><p>Spin for a category, then a question. In 1v1, your first tap locks in and speed earns points. After a miss, your opponent can steal. Each player has one 50:50 and one Double down: chosen before spinning, it doubles your points, but a miss costs 100.</p></details></div>
 <section id="setup" class="panel" hidden><h2>Who’s playing?</h2><input id="a" maxlength="12" placeholder="Player 1" aria-label="Player 1 name"><input id="b" maxlength="12" placeholder="Player 2" aria-label="Player 2 name"><button id="go">Start</button><button class="back">Back</button></section>
 <section id="board2" class="panel" hidden><h2>Leaderboard</h2><div id="tables"></div><button class="back">Back</button><button id="wipe">Clear scores</button></section>
 <section id="net" class="panel" hidden><h2>Blitz on 2 devices</h2><input id="me" maxlength="12" placeholder="Your name" aria-label="Your name"><button id="host">Create invite link</button><input id="url" readonly hidden aria-label="Invite link"><button id="copy" hidden>Copy link</button><input id="code" maxlength="5" placeholder="Or enter a game code" aria-label="Game code"><button id="join">Join game</button><p id="note" aria-live="polite"></p><button class="back">Back</button></section>
+<section id="cup" class="panel" hidden><h2>Tournament</h2><div id="cupjoin"><input id="tname" maxlength="12" placeholder="Your name" aria-label="Your name"><button id="tmake">Host a game</button><input id="tcode" maxlength="6" inputmode="numeric" placeholder="Or enter game PIN" aria-label="Tournament code"><button id="tjoin">Join</button></div><div id="lobby" hidden><div id="pinbox"><div>Join at <b id="jurl"></b><br>Game PIN<strong id="pin"></strong></div><div id="qr"></div></div><p id="count"></p><div id="chips"></div><div id="hostbar"><input id="hname" maxlength="12" placeholder="Host’s player name" aria-label="Your player name"><button id="hplay"></button><button id="hlock"></button></div></div><p id="tnote" aria-live="polite"></p><button id="tcopy" hidden>Copy invite link</button><button id="tstart" hidden>Start tournament</button><div id="tree"></div><button class="back">Back</button></section>
 <main hidden><p id="who" aria-live="polite"></p><nav><button id="home">‹ Menu</button><button id="reset">Restart</button><button id="mute" aria-label="Toggle sound">🔊</button></nav>
 <div id="board" hidden><div class="p" id="p0"><input id="n0" value="Player 1" maxlength="12" aria-label="Player 1 name" readonly><b id="s0"></b><small id="x0"></small></div><div class="p" id="p1"><input id="n1" value="Player 2" maxlength="12" aria-label="Player 2 name" readonly><b id="s1"></b><small id="x1"></small></div></div>
 <p id="status" aria-live="polite"></p><button id="again" hidden>Play again</button>
@@ -77,6 +82,7 @@ table{width:100%;border-collapse:collapse}td{padding:8px 4px;border-bottom:1px s
 <button id="fifty">50:50</button>
 <div id="link" hidden></div><button id="next" hidden>Next spin</button></section>
 </main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
 // Each row: question | correct | wrong | wrong | wrong | how it points to Jesus
 const DATA={
@@ -220,7 +226,7 @@ pick=setTimeout(()=>{if(cur)return ask(it);cur=it;items=pool(it.qs);draw();busy=
 function start(secs){clearInterval(timer);const end=Date.now()+secs*1000;let last;
 const tick=()=>{const ms=Math.max(0,end-Date.now());left=Math.ceil(ms/1000);$('time').textContent=left||'Time’s up';$('bar').firstChild.style.width=ms/secs/10+'%';$('bar').firstChild.style.background=left<=5?'#ff6b6b':'#e0b56a';
 $('time').classList.toggle('low',left<=5);if(left!==last&&left&&left<=5){beep(left<=2?1000:700,.06);buzz(25)}last=left;
-if(!left){clearInterval(timer);beep(180,.4);if(!online)resolve();else if(control()===online.me){send({type:'timeout'});resolve()}}};tick();timer=setInterval(tick,100)}
+if(!left){clearInterval(timer);beep(180,.4);if(!online)resolve();else if(control()===online.me&&!events[applied]){send({type:'timeout'});resolve()}else $('time').textContent='Waiting…'}};tick();timer=setInterval(tick,100)}
 function ask(it){const [q,a,b,c,d,link]=it.f;right=a;choice=null;stealing=false;{const seen=load('bwq-seen',{});seen[q]=(seen[q]||0)+1;save('bwq-seen',seen)}bet=armedBet;armedBet=false;if(bet)dbl[turn]=true;$('dbl').hidden=true;$('wheel').hidden=true;$('quiz').hidden=false;
 $('cat').textContent=`${mode?nm(turn)+' · ':''}${cur.name}, question ${it.n}`;$('q').textContent=q;$('msg').textContent=mode?'One tap is final. Faster means more points!':'';$('time').classList.remove('low');
 $('link').hidden=$('next').hidden=true;$('fifty').hidden=!mode||used[turn];$('opts').innerHTML='';
@@ -239,7 +245,7 @@ start(mode?TIMES[level()]:30)}
 $('spin').onclick=spin;$('next').onclick=home;
 $('mute').onclick=()=>{muted=!muted;$('mute').textContent=muted?'🔇':'🔊'};
 let armed,asked;$('reset').onclick=()=>{if(armed){clearTimeout(armed);armed=0;$('reset').textContent='Restart';setup(mode)}else{$('reset').textContent='Tap again';armed=setTimeout(()=>{armed=0;$('reset').textContent='Restart'},3000)}};
-const show=v=>{if(v!=='game'&&v!=='net')leave();['menu','setup','board2','net'].forEach(x=>$(x).hidden=x!==v);document.querySelector('main').hidden=v!=='game';scrollTo(0,0)};
+const show=v=>{if(v!=='game'&&v!=='net')leave();['menu','setup','board2','net','cup'].forEach(x=>$(x).hidden=x!==v);document.querySelector('main').hidden=v!=='game';scrollTo(0,0)};
 const setup=m=>{record();mode=m;reset();$('b').hidden=!m;show('setup')};
 $('go').onclick=()=>{let a=$('a').value.trim()||'Player 1',b=$('b').value.trim()||'Player 2';if(a===b)b+=' 2';$('n0').value=a;$('n1').value=b;reset();show('game')};
 $('again').onclick=()=>setup(mode);$('ranks').onclick=()=>{ranks();show('board2')};
@@ -256,17 +262,17 @@ function seeded(){rng=(rng*48271)%2147483647;return rng/2147483647}
 const control=()=>!$('next').hidden&&!$('quiz').hidden?turn:stealing&&!$('quiz').hidden?1-turn:turn;
 const say=t=>$('note').textContent=t;
 function leave(){subs.forEach(u=>u());subs=[];clearInterval(pumper);online=null;events={};applied=0;$('who').textContent='';$('reset').hidden=false}
-function send(e){const n=applied++;events[n]=e;db.doc(`rooms/${online.code}/ev/${n}`).set({...e,n}).catch(()=>$('who').textContent='Connection problem: that move did not send')}
+function send(e){const n=applied++;events[n]=e;const path=`rooms/${online.code}/ev/${n}`,put=()=>db.doc(path).set({...e,n}).catch(()=>{$('who').textContent='Weak signal: resending…';setTimeout(put,1000)});put()}
 document.addEventListener('click',ev=>{if(!online||replaying)return;const t=ev.target.closest('#spin,#dbl,#fifty,#next,.opt');if(!t)return;
 if(control()!==online.me||events[applied]){ev.stopImmediatePropagation();return}
 send(t.classList.contains('opt')?{type:'opt',i:opts().indexOf(t),left}:{type:t.id})},true);
 function pump(){if(!online)return;$('who').textContent=over?'':control()===online.me?'Your move':`Waiting for ${nm(control())}…`;if(over)$('again').hidden=true;
 const e=events[applied];if(!e)return;const onWheel=!$('wheel').hidden&&!busy,asking=!$('quiz').hidden&&$('next').hidden;
 let el;if(e.type==='spin'||e.type==='dbl'){if(!onWheel)return;el=$(e.type)}else if(e.type==='next'){if($('next').hidden||$('quiz').hidden)return;el=$('next')}else{if(!asking)return;el=e.type==='opt'?opts()[e.i]:$(e.type)}
-applied++;replaying=true;if(e.type==='timeout')resolve();else{if(e.type==='opt')left=e.left;el.click()}replaying=false}
+applied++;replaying=true;if(e.type==='timeout')resolve();else{if(e.type==='opt')left=e.left;if(el){el.disabled=false;el.click()}}replaying=false}
 // Paste your Firebase Realtime Database URL between the quotes
 const FIREBASE='https://project-blitz-92dc5-default-rtdb.firebaseio.com';
-function firebase(){const req=async(path,opt)=>{const x=await fetch(FIREBASE.replace(/\/+$/,'')+'/'+path+'.json',opt);if(!x.ok)throw Error(x.status);return x.json()};
+function firebase(){const req=async(path,opt)=>{const x=await fetch(FIREBASE.replace(/\/+$/,'')+'/'+path+'.json',{...opt,cache:'no-store',signal:AbortSignal.timeout?AbortSignal.timeout(6000):undefined});if(!x.ok)throw Error(x.status);return x.json()};
 const snap=v=>({exists:v!=null,data:()=>v});
 const poll=(fn,err)=>{let stop=false;(async function loop(){try{await fn()}catch(e){if(err&&!stop)err()}if(!stop)setTimeout(loop,700)})();return()=>{stop=true}};
 return{doc:path=>({set:v=>req(path,{method:'PUT',body:JSON.stringify(v)}),get:async()=>snap(await req(path)),onSnapshot:f=>poll(async()=>f(snap(await req(path))))}),
@@ -285,5 +291,43 @@ const openNet=()=>{$('url').hidden=$('copy').hidden=true;$('copy').textContent='
 $('two').onclick=openNet;
 function fromLink(){const m=location.hash.match(/^#r-([A-Z0-9]{5})$/i);if(m){openNet();$('code').value=m[1].toUpperCase();say('Enter your name, then tap Join game.')}}
 addEventListener('hashchange',fromLink);
-reset();fromLink();
+
+// Knockout: the bracket is worked out on every device from the player list, the starting order and the results
+let T=null,tsub,tdata,going;
+const pid=()=>{let v=load('bwq-pid',null);if(!v){v='p'+Math.random().toString(36).slice(2,10);save('bwq-pid',v)}return v};
+const tsay=t=>$('tnote').textContent=t,tpath=()=>'rooms/T'+T;
+function bracket(d){const o=d.go.order,size=2**Math.ceil(Math.log2(o.length)),byes=size-o.length;let k=0,round=[];
+for(let m=0;m<size/2;m++)round.push(m<byes?[o[k++],'bye']:[o[k++],o[k++]]);const all=[];
+for(let n=0;round.length;n++){const games=round.map((x,m)=>({key:n+'_'+m,n,m,a:x[0],b:x[1],w:x[1]==='bye'?x[0]:(d.res||{})[n+'_'+m]}));all.push(games);if(games.length===1)break;round=[];for(let i=0;i<games.length;i+=2)round.push([games[i].w,games[i+1].w])}return all}
+const FACES=['🦁','🕊️','🐑','🐟','🦅','🐫','🐝','🦌','🐻','🐳','🦉','🐎'];
+const face=id=>FACES[[...id].reduce((n,c)=>n+c.charCodeAt(0),0)%FACES.length];
+function lobby(d,names,host){const link=location.href.split('#')[0]+'#t-'+T,ids=Object.keys(names);$('jurl').textContent=link.split('#')[0].replace('https://','');$('pin').textContent=T;
+if($('qr').dataset.pin!==T&&window.QRCode){$('qr').textContent='';new QRCode($('qr'),{text:link,width:260,height:260});$('qr').dataset.pin=T}
+$('count').textContent=ids.length+(ids.length===1?' player':' players')+(d.lock?' · locked':'');$('chips').textContent='';
+ids.forEach(id=>{const c=document.createElement('button');c.textContent=face(id)+' '+names[id];if(host){let armed;c.onclick=()=>{if(!armed){armed=1;c.textContent='Tap again to remove';return}db.doc(tpath()+'/p/'+id).set(null)}}$('chips').append(c)});
+const playing=!!names[pid()];$('hostbar').hidden=!host;$('hname').hidden=playing;$('hplay').textContent=playing?'Just host':'Play too';$('hlock').textContent=d.lock?'Unlock':'Lock';
+$('hplay').onclick=()=>db.doc(tpath()+'/p/'+pid()).set(playing?null:$('hname').value.trim()||$('tname').value.trim()||'Host');$('hlock').onclick=()=>db.doc(tpath()+'/lock').set(!d.lock);
+tsay(host?(ids.length<2?'Waiting for players. You need at least 2.':'Tap Start when everyone is in.'):'You’re in! Waiting for the host to start.')}
+function draw2(){const d=tdata;if(!d)return;const me=pid(),names=d.p||{},host=d.host===me,tree=$('tree');tree.textContent='';$('cupjoin').hidden=true;$('tcopy').hidden=!!d.go;$('tstart').hidden=!!d.go||!host;
+$('lobby').hidden=!!d.go;if(!d.go){lobby(d,names,host);return}
+const all=bracket(d),champ=all[all.length-1][0].w;tsay(champ?`🏆 ${names[champ]} is the champion!`:'Stay on this screen. Your match opens by itself.');
+all.forEach((games,n)=>{const h=document.createElement('h2');h.textContent=n===all.length-1?'Final':'Round '+(n+1);tree.append(h);games.forEach(g=>{const box=document.createElement('div');box.className='match';
+[g.a,g.b].forEach(id=>{const e=document.createElement('button');e.textContent=id==='bye'?'(bye)':names[id]||'To be decided';e.className=(g.w&&g.w===id?'win ':'')+(id===me?'me':'');
+if(host&&!g.w&&g.a&&g.b&&id){let armed;e.onclick=()=>{if(!armed){armed=1;e.textContent='Tap again to advance '+names[id];return}db.doc(`${tpath()}/res/${g.key}`).set(id)}}box.append(e)});tree.append(box)})});
+const mine=all.flat().find(g=>!g.w&&g.a&&g.b&&(g.a===me||g.b===me));
+if(mine&&!$('cup').hidden&&going!==mine.key){going=mine.key;const vs=names[mine.a===me?mine.b:mine.a];tsay(`Your match against ${vs} starts in 5 seconds…`);
+setTimeout(()=>{if($('cup').hidden){going=null;return}leave();play(`T${T}-${mine.key}`,mine.a===me?0:1,{seed:d.go.seed+mine.n*100+mine.m+1,host:names[mine.a],guest:names[mine.b]});online.match=mine},5000)}}
+function watch(code){T=code;going=null;if(tsub)tsub();tsub=db.doc(tpath()).onSnapshot(x=>{const d=x.data();if(!d)return;const next=JSON.stringify(d);if(next===JSON.stringify(tdata))return;tdata=d;if(!$('cup').hidden)draw2()});show('cup')}
+async function enter(code,make){const name=$('tname').value.trim();if(!make&&!name)return tsay('Enter your name first.');if(!await connect())return tsay('2-device play is not set up.');
+try{tdata=null;if(make)await db.doc('rooms/T'+code).set({host:pid(),lock:false});else{const x=await db.doc('rooms/T'+code).get();if(!x.exists)return tsay('No tournament with that code.');const d=x.data();if(d.host!==pid()&&!(d.p||{})[pid()]){if(d.go)return tsay('That tournament has already started.');if(d.lock)return tsay('The host has locked this game.');await db.doc(`rooms/T${code}/p/${pid()}`).set(name)}}watch(code)}catch(e){tsay('Could not connect. Please try again.')}}
+$('cupbtn').onclick=()=>{show('cup');$('cupjoin').hidden=!!T;if(T){going=null;draw2()}};
+$('tmake').onclick=()=>enter(String(Math.floor(100000+Math.random()*900000)),true);
+$('tjoin').onclick=()=>{const c=$('tcode').value.trim().toUpperCase();c?enter(c):tsay('Enter the code first.')};
+$('tcopy').onclick=async()=>{const u=location.href.split('#')[0]+'#t-'+T;try{await navigator.clipboard.writeText(u);$('tcopy').textContent='Copied ✓'}catch(e){tsay(u)}};
+$('tstart').onclick=async()=>{const order=Object.keys(tdata.p||{});if(order.length<2)return tsay('You need at least 2 players.');order.sort(()=>Math.random()-.5);await db.doc(tpath()+'/go').set({order,seed:1+Math.floor(Math.random()*1e9)})};
+// after a tournament match, record the winner and return to the bracket
+setInterval(()=>{if(!online||!online.match||!over||online.sent)return;const o=online,g=o.match;o.sent=true;const win=pts[0]>pts[1]?g.a:g.b,put=()=>db.doc(`${tpath()}/res/${g.key}`).set(win).catch(()=>setTimeout(put,1000));put();setTimeout(()=>{show('cup');draw2()},5000)},300);
+function cupLink(){const m=location.hash.match(/^#t-(\d{6})$/);if(m){show('cup');$('tcode').value=m[1].toUpperCase();tsay('Enter your name, then tap Join.')}}
+addEventListener('hashchange',cupLink);
+reset();fromLink();cupLink();
 </script></body></html>
